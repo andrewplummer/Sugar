@@ -352,6 +352,12 @@ namespace('Number', function () {
     test(0.52, '0.52');
     test(9999999.99, '9,999,999.99');
 
+    test(1e22, [2], '1e+22');
+    test(1.2e22, [2], '1.2e+22');
+    test(-1.2e22, '-1.2e+22');
+    test(1.2e-7, '1.2e-7');
+    test(1.2e-7, [2], '0.00');
+
     // These discrepancies are due to floating point variable limitations.
     equal(run(100046546510000.022435451, 'format').replace(/\.\d+$/, ''), '100,046,546,510,000');
     equal(run(-100046546510000.022435451, 'format').replace(/\.\d+$/, ''), '-100,046,546,510,000');
